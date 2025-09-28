@@ -8,6 +8,7 @@ import com.example.reports.infrastructure.adapters.mapper.BootcampUserReportEnti
 import com.example.reports.infrastructure.adapters.repository.BootcampReportRepository;
 import com.example.reports.infrastructure.adapters.repository.BootcampUserReportRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -22,6 +23,7 @@ public class ReportPersistenceAdapter implements IBootcampReportPersistencePort 
     private final BootcampUserReportRepository bootcampUserReportRepository;
     private final BootcampReportEntityMapper bootcampReportEntityMapper;
     private final BootcampUserReportEntityMapper bootcampUserReportEntityMapper;
+    private final ReactiveMongoTemplate mongoTemplate;
 
     @Override
     public Mono<BootcampReport> saveBootcampReport(BootcampReport report) {
